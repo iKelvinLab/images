@@ -28,3 +28,21 @@ docker build --build-arg HELM_VERSION=v4.3.1 --build-arg KUBECTL_VERSION=v1.37.2
 docker run --rm helm-kubectl kubectl version --client
 docker run --rm -v ~/.kube:/home/kube/.kube helm-kubectl helm list
 ```
+
+## claude-code
+
+Claude Code CLI image (Alpine-based, ~383MB), installed via the official `install.sh` (auto-detects arch and musl/glibc, SHA-256 verified by the installer). Runs as non-root; ships `git` alongside the CLI. Version is overridable via build arg (`stable` / `latest` / a specific version).
+
+```bash
+docker pull ghcr.io/ikelvinlab/claude-code:latest   # or build locally:
+docker build -t claude-code:latest claude-code
+docker build --build-arg CLAUDE_CODE_VERSION=2.1.327 -t claude-code:v2.1.327 claude-code
+
+docker run --rm claude-code --version
+docker run --rm claude-code -p "总结这个仓库"
+# Interactive, reusing host credentials, with the current dir as workspace:
+docker run -it -v "$PWD":/workspace \
+  -v ~/.claude:/home/claude/.claude \
+  -v ~/.claude.json:/home/claude/.claude.json \
+  claude-code
+```
