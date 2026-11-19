@@ -46,3 +46,25 @@ docker run -it -v "$PWD":/workspace \
   -v ~/.claude.json:/home/claude/.claude.json \
   claude-code
 ```
+
+## codex
+
+OpenAI Codex CLI image (Alpine-based, ~524MB), installed via the official `install.sh` (auto-detects arch, uses static musl builds, SHA-256 verified against the release's `codex-package_SHA256SUMS`). Runs as non-root; ships `git` alongside the CLI. Version is overridable via build arg (`latest` / a specific version).
+
+Note: Codex stores its versioned binaries under `~/.codex/packages/`, so mount credentials as individual files — mounting the whole `~/.codex` directory would shadow the installed binaries.
+
+```bash
+docker pull ghcr.io/ikelvinlab/codex:latest   # or build locally:
+docker build -t codex:latest codex
+docker build --build-arg CODEX_VERSION=0.170.0 -t codex:v0.170.0 codex
+
+docker run --rm codex --version
+docker run --rm codex exec "总结这个仓库"
+# Interactive, authenticating via API key:
+docker run -it -v "$PWD":/workspace -e OPENAI_API_KEY codex
+# Or reuse host ChatGPT login:
+docker run -it -v "$PWD":/workspace \
+  -v ~/.codex/auth.json:/home/codex/.codex/auth.json \
+  -v ~/.codex/config.toml:/home/codex/.codex/config.toml \
+  codex
+```
