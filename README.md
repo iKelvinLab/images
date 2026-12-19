@@ -68,3 +68,21 @@ docker run -it -v "$PWD":/workspace \
   -v ~/.codex/config.toml:/home/codex/.codex/config.toml \
   codex
 ```
+
+## pi
+
+[Pi](https://pi.dev) coding agent image (Node Alpine-based, ~320MB), installed from npm. Runs as non-root; ships `git`, `fd` and `ripgrep` alongside the CLI. Version is overridable via build arg (a specific version).
+
+```bash
+docker pull ghcr.io/ikelvinlab/pi:latest   # or build locally:
+docker build -t pi:latest pi
+docker build --build-arg PI_VERSION=1.10.0 -t pi:v1.10.0 pi
+
+docker run --rm pi --version
+docker run --rm -e ANTHROPIC_API_KEY pi -p "总结这个仓库"
+# Interactive, with custom model providers and MCP servers:
+docker run -it -v "$PWD":/workspace \
+  -v ./models.json:/home/pi/.pi/agent/models.json:ro \
+  -v ./mcp.json:/home/pi/.pi/agent/mcp.json:ro \
+  pi
+```
